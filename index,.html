@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vita Flora | Estudio floral sustentable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo:        #f5efe8;
+      --crema:        #e8dfd4;
+      --rosa:         #d7b3c5;
+      --rosa-fuerte:  #b97994;
+      --verde:        #526b36;
+      --verde-oscuro: #173514;
+      --cafe:         #3b2a14;
+      --texto:        #3a2a18;
+      --blanco:       #ffffff;
+      --sombra:       0 12px 30px rgba(59,42,20,0.14);
+    }
+ 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+    .login-screen {
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse at 55% 45%, #ecdecf, #f5efe8 70%);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+ 
+    .login-contenedor {
+      background: var(--blanco);
+      width: min(860px, 100%);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(59,42,20,0.2);
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      overflow: hidden;
+      min-height: 520px;
+    }
+
+    .login-izq {
+      background: linear-gradient(155deg, #f0e6d8 0%, #e8dfd4 50%, #ddd0c0 100%);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      padding: 50px 36px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+
+    .logo-grande {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(59,42,20,0.18);
+  box-shadow: 0 0 0 8px rgba(59,42,20,0.07),
+              0 20px 50px rgba(59,42,20,0.18);
+  margin-bottom: 22px;
+  }
+
+.logo-grande img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+   }
+
+    .login-izq h2 {
+      font-family:'Cormorant Garamond',serif; font-size:20px;
+      font-weight:400; color:var(--cafe); letter-spacing:1px; opacity:0.75;
+    }
+ 
+    .login-der { padding:50px 46px; display:flex; flex-direction:column; justify-content:center; }
+ 
+    .login-der h2 { font-family:'Cormorant Garamond',serif; font-size:34px; color:var(--cafe); margin-bottom:4px; }
+    .login-sub { font-size:13px; color:#aaa; margin-bottom:28px; }
+ 
+    .campo { margin-bottom:16px; }
+    .campo label { display:block; font-size:10px; font-weight:500; letter-spacing:1.8px; text-transform:uppercase; color:var(--cafe); margin-bottom:7px; }
+    .campo input { width:100%; padding:13px 16px; border:1.5px solid #e0d6cc; border-radius:12px; font-family:'Jost',sans-serif; font-size:15px; color:var(--texto); background:#fdf9f6; outline:none; transition:border-color 0.2s; }
+    .campo input:focus { border-color:var(--verde); }
+ 
+    .error-login { background:#fde8e8; color:#c0392b; border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:14px; display:none; }
+ 
+    .btn-login { width:100%; padding:13px; border-radius:30px; border:none; background:var(--verde); color:white; font-family:'Jost',sans-serif; font-weight:500; font-size:15px; cursor:pointer; transition:all 0.25s; margin-top:6px; }
+    .btn-login:hover { background:var(--verde-oscuro); transform:translateY(-2px); }
+ 
+    .link-auth { display:block; margin-top:16px; text-align:center; color:var(--verde-oscuro); cursor:pointer; font-size:13px; text-decoration:underline; opacity:0.7; }
+    .link-auth:hover { opacity:1; }
+ 
+
+    .app-oculta { display:none !important; }
+ 
+    header {
+      min-height:100vh;
+      background: linear-gradient(rgba(245,239,232,0.78), rgba(245,239,232,0.92)),
+                  url('img/fondo-flores.jpg') center/cover;
+      display:flex; flex-direction:column;
+    }
+ 
+    nav {
+      width:100%; padding:14px 8%;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; z-index:10;
+      background:rgba(245,239,232,0.92);
+      backdrop-filter:blur(14px);
+      box-shadow:0 2px 20px rgba(59,42,20,0.07);
+    }
+ 
+    .logo-nav { display:flex; align-items:center; gap:12px; }
+
+    .logo-nav-circulo {
+      width:50px; height:50px; border-radius:50%; overflow:hidden;
+      border:2px solid rgba(255,255,255,0.5);
+      box-shadow:0 4px 14px rgba(59,42,20,0.2);
+      box-shadow:var(--sombra);
+    }
+ 
+    .logo-nav-circulo img { width:100%; height:100%; object-fit:cover; border-radius:50%; display:block; }
+ 
+    
+    .logo-nav-texto strong { display:block; font-family:'Cormorant Garamond',serif; font-size:21px; color:var(--cafe); line-height:1; }
+    .logo-nav-texto span   { font-size:10px; letter-spacing:2px; color:var(--verde); text-transform:uppercase; }
+ 
+    .menu { display:flex; gap:24px; list-style:none; align-items:center; }
+    .menu a { color:var(--cafe); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:0.4px; transition:color 0.2s; }
+    .menu a:hover { color:var(--verde); }
+ 
+    .nav-der { display:flex; align-items:center; gap:12px; }
+    .nav-usuario { font-size:13px; color:#999; }
+ 
+    .btn-salir { padding:6px 16px; border-radius:20px; border:1.5px solid var(--rosa-fuerte); background:transparent; color:var(--rosa-fuerte); font-family:'Jost',sans-serif; font-size:12px; cursor:pointer; transition:all 0.2s; }
+    .btn-salir:hover { background:var(--rosa-fuerte); color:white; }
+ 
+    .hero {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 70px 8%;
+  overflow: hidden;
+}
+    .hero > * { min-width: 0; }
+ 
+    .hero-texto h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(52px,8vw,96px); color:var(--cafe); line-height:0.95; margin-bottom:20px; font-weight:400; }
+    .hero-texto p  { font-size:19px; max-width:500px; margin-bottom:28px; color:#6a5a48; }
+ 
+    .btn-hero { display:inline-block; padding:14px 32px; border-radius:30px; background:var(--verde); color:white; font-family:'Jost',sans-serif; font-size:15px; font-weight:500; text-decoration:none; transition:all 0.25s; }
+    .btn-hero:hover { background:var(--verde-oscuro); transform:translateY(-2px); }
+
+    .hero-imagen {
+      width:100%; aspect-ratio:4/5;
+      border-radius:28px; overflow:hidden;
+      box-shadow:var(--sombra);
+     
+    }
+ 
+    .hero-imagen img { width:100%; height:100%; display:block; object-fit:cover; object-position:left center; max-width:100%; }
+
+    .panel-admin { display:none; background:var(--verde-oscuro); color:white; padding:24px 8%; }
+    .panel-admin h3 { font-family:'Cormorant Garamond',serif; font-size:22px; margin-bottom:10px; }
+    .panel-admin ul { margin-left:20px; font-size:13px; }
+    .panel-admin li { margin-bottom:5px; opacity:0.85; }
+ 
+    section { padding:80px 8%; }
+    .titulo { text-align:center; margin-bottom:50px; }
+    .titulo h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,5vw,60px); color:var(--cafe); font-weight:400; margin-bottom:10px; }
+    .titulo p  { font-size:16px; max-width:640px; margin:auto; color:#9a8a7a; }
+
+    .catalogo-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:28px; }
+ 
+    .producto { background:var(--blanco); border-radius:22px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column; transition:transform 0.25s, box-shadow 0.25s; }
+    .producto:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(59,42,20,0.18); }
+ 
+    .producto-img {
+      width:100%; height:240px;
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden; flex-shrink:0; position:relative;
+    }
+ 
+    .producto-img img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      position:absolute; inset:0; z-index:2;
+    }
+
+    .producto-img-deco span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px; font-weight: 300;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .producto-info { padding:22px; flex:1; display:flex; flex-direction:column; }
+    .producto h3   { font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--cafe); font-weight:400; margin-bottom:6px; }
+    .precio        { font-size:20px; color:var(--verde-oscuro); margin-bottom:10px; font-weight:500; }
+    .producto p    { font-size:14px; color:#7a6a58; flex-grow:1; margin-bottom:18px; }
+ 
+    .btn-pedir { padding:11px 20px; border-radius:24px; background:var(--crema); border:1.5px solid var(--rosa); color:var(--cafe); font-family:'Jost',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:all 0.2s; text-align:center; text-decoration:none; display:inline-block; align-self:flex-start; }
+    .btn-pedir:hover { background:var(--verde); color:white; border-color:var(--verde); }
+ 
+    .paletas {
+      background:linear-gradient(rgba(59,42,20,0.62), rgba(59,42,20,0.62)), url('img/paletas.jpg') center/cover;
+      color:white;
+    }
+    .paletas .titulo h2, .paletas .titulo p { color:white; }
+ 
+    .paleta-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:20px; }
+ 
+    .paleta-card { background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.26); border-radius:20px; padding:20px; backdrop-filter:blur(8px); cursor:pointer; transition:transform 0.2s, background 0.2s; }
+    .paleta-card:hover { transform:scale(1.04); background:rgba(255,255,255,0.22); }
+    .paleta-card h3 { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; margin-top:10px; color:white; }
+ 
+    .colores { display:flex; height:36px; border-radius:18px; overflow:hidden; border:2px solid rgba(255,255,255,0.6); margin-bottom:4px; }
+    .colores span { flex:1; }
+ 
+    .paleta-img {
+      width:100%; height:110px;
+      border-radius:12px; overflow:hidden;
+      margin-top:10px;
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+ 
+    .paleta-img img {
+      width:100%; height:100%; object-fit:cover; display:block;
+      position:absolute; inset:0; z-index:2; border-radius:12px;
+    }
+ 
+    .info { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:28px; }
+ 
+    .info-card { background:white; border-radius:24px; padding:32px; box-shadow:var(--sombra); }
+    .info-card h3 { font-family:'Cormorant Garamond',serif; font-size:28px; color:var(--cafe); font-weight:400; margin-bottom:20px; }
+    .info-card form { display:grid; gap:14px; }
+ 
+    .info-card input, .info-card select, .info-card textarea {
+      width:100%; padding:13px 16px; border:1.5px solid #e0d6cc; border-radius:12px;
+      font-family:'Jost',sans-serif; font-size:15px; background:#fdf9f6; outline:none; transition:border-color 0.2s;
+    }
+ 
+    .info-card input:focus, .info-card select:focus, .info-card textarea:focus { border-color:var(--verde); }
+    .info-card textarea { min-height:110px; resize:vertical; }
+
+    .campo-personalizado { display:none; }
+    .campo-personalizado.visible { display:block; }
+    .campo-personalizado input { margin-top:0; }
+ 
+    .btn-enviar { padding:13px; border-radius:30px; border:none; background:var(--verde); color:white; font-family:'Jost',sans-serif; font-size:15px; font-weight:500; cursor:pointer; transition:all 0.25s; width:100%; }
+    .btn-enviar:hover { background:var(--verde-oscuro); transform:translateY(-2px); }
+ 
+    .horario { list-style:none; font-size:17px; }
+    .horario li { display:flex; justify-content:space-between; border-bottom:1px solid #e8dfd4; padding:9px 0; }
+ 
+    .faq-section { background:#faf5f0; }
+    .faq-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px; }
+    .faq-item { background:var(--blanco); border-radius:18px; padding:24px; box-shadow:var(--sombra); }
+    .faq-item h4 { font-family:'Cormorant Garamond',serif; font-size:20px; color:var(--cafe); margin-bottom:8px; font-weight:600; }
+    .faq-item p  { font-size:14px; color:#7a6a58; line-height:1.6; }
+ 
+    .faq-boton {
+      position: fixed; left:24px; bottom:24px;
+      width:56px; height:56px; border-radius:50%;
+      background: var(--rosa-fuerte);
+      color:white; border:none; cursor:pointer;
+      box-shadow: 0 8px 25px rgba(185,121,148,0.45);
+      z-index:150; font-size:22px;
+      display:none; align-items:center; justify-content:center;
+      transition: transform 0.2s;
+    }
+    .faq-boton:hover { transform:scale(1.1); }
+ 
+    .faq-popup {
+      position:fixed; left:24px; bottom:92px;
+      width:360px; max-width:calc(100% - 48px);
+      background:white; border-radius:22px;
+      box-shadow:0 20px 60px rgba(59,42,20,0.2);
+      overflow:hidden; display:none; z-index:150;
+      animation: slideUp 0.25s ease;
+    }
+
+    .faq-popup-header {
+      background: linear-gradient(135deg, var(--cafe), #5a3e20);
+      color:white; padding:16px 20px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:18px; font-weight:600;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+ 
+    .faq-popup-cerrar {
+      background:none; border:none; color:rgba(255,255,255,0.7);
+      font-size:20px; cursor:pointer; line-height:1;
+    }
+ 
+    .faq-popup-body { padding:16px; max-height:320px; overflow-y:auto; }
+ 
+    .faq-popup-item { padding:12px 0; border-bottom:1px solid #f0e8e0; }
+    .faq-popup-item:last-child { border-bottom:none; }
+    .faq-popup-item h4 { font-family:'Cormorant Garamond',serif; font-size:16px; color:var(--cafe); margin-bottom:4px; font-weight:600; }
+    .faq-popup-item p  { font-size:13px; color:#7a6a58; line-height:1.5; }
+ 
+    .panel-admin { display:none; background:var(--verde-oscuro); color:white; padding:28px 8%; }
+    .panel-admin h3 { font-family:'Cormorant Garamond',serif; font-size:24px; margin-bottom:16px; }
+
+    .pedido-card {
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:14px; padding:16px 20px;
+      margin-bottom:12px;
+      display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    }
+ 
+    .pedido-info { font-size:13px; line-height:1.7; opacity:0.9; }
+    .pedido-info strong { color:#d7b3c5; }
+ 
+    .btn-eliminar {
+      background:rgba(231,76,60,0.2); border:1px solid rgba(231,76,60,0.4);
+      color:#ff9b9b; font-family:'Jost',sans-serif; font-size:12px;
+      padding:6px 14px; border-radius:20px; cursor:pointer;
+      transition:all 0.2s; white-space:nowrap; flex-shrink:0;
+    }
+    .btn-eliminar:hover { background:rgba(231,76,60,0.5); color:white; }
+ 
+    .admin-vacio { opacity:0.5; font-size:14px; font-style:italic; }
+    footer { background:var(--cafe); color:rgba(255,255,255,0.65); text-align:center; padding:28px 8%; font-size:14px; }
+    footer strong { color:var(--rosa); }
+  </style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-contenedor">
+ 
+    <div class="login-izq">
+      <div class="logo-grande">
+        <img src="LOGO.jpg" 
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-fallback">
+          <div class="logo-vf">VF</div>
+          <div class="logo-nombre">VITA FLORA</div>
+        </div>
+      </div>
+      <h2>Estudio Floral<br>Sustentable</h2>
+    </div>
+ 
+    <div class="login-der">
+      <div id="bloque-login">
+        <h2>Bienvenido</h2>
+        <p class="login-sub">Inicia sesión para continuar</p>
+        <div class="error-login" id="errorLogin">Usuario o contraseña incorrectos.</div>
+        <div class="campo">
+          <label>Usuario</label>
+          <input type="text" id="loginUser" placeholder="admin" autocomplete="username" />
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <button class="btn-login" onclick="ejecutarLogin()">Ingresar →</button>
+        <span class="link-auth" onclick="cambiarAuth(true)">¿No tienes cuenta? Regístrate aquí</span>
+      </div>
+      <div id="bloque-registro" style="display:none;">
+        <h2>Crear cuenta</h2>
+        <p class="login-sub">Completa tus datos</p>
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" id="regNombre" placeholder="Tu nombre" />
+        </div>
+        <div class="campo">
+          <label>Apellido</label>
+          <input type="text" id="regApellido" placeholder="Tu apellido" />
+        </div>
+        <div class="campo">
+          <label>Teléfono</label>
+          <input type="tel" id="regTel" placeholder="812 000 0000" />
+        </div>
+        <div class="campo">
+          <label>Ubicación / Dirección de entrega</label>
+          <input type="text" id="regUbicacion" placeholder="Calle, colonia, ciudad" />
+        </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" id="regPass" placeholder="Elige una contraseña" />
+        </div>
+        <button class="btn-login" onclick="ejecutarRegistro()">Registrarme y entrar →</button>
+        <span class="link-auth" onclick="cambiarAuth(false)">¿Ya tienes cuenta? Inicia sesión</span>
+      </div>
+ 
+    </div>
+  </div>
+</div>
+<div id="appPrincipal" class="app-oculta">
+  <header id="inicio">
+    <nav>
+      <div class="logo-nav">
+        <div class="logo-nav-circulo">
+          <img src="LOGO.jpg" alt="Vita flora"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="logo-nav-fb">
+            <div class="logo-nav-vf">VF</div>
+            <div class="logo-nav-sub">VITA FLORA</div>
+          </div>
+        </div>
+        <div class="logo-nav-texto">
+          <strong>Vita Flora</strong>
+          <span>Estudio Floral</span>
+        </div>
+      </div>
+      <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#paletas">Paletas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-der">
+        <span class="nav-usuario" id="navNombre"></span>
+        <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="hero-texto">
+        <h1>Vita Flora</h1>
+        <p>Estudio floral sustentable. Bouquets listos para llevar y arreglos personalizados para momentos especiales.</p>
+      </div>
+
+      -->
+      <div class="hero-imagen">
+        <img src="ArregloPrincial 2.jpg">
+             onerror="this.style.display='none';">
+        <div class="hero-imagen-deco">
+          <div class="deco-circulo">
+            <div class="deco-vf">VF</div>
+          </div>
+          <p>Vita Flora</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="panel-admin" id="panelAdmin">
+    <h3>Panel de administración — Pedidos registrados</h3>
+    <ul id="listaPedidos"></ul>
+  </div>
+ 
+  <section id="catalogo">
+    <div class="titulo">
+      <h2>Catálogo floral</h2>
+      <p>Selecciona un producto y envía tu pedido. Las flores quedan sujetas a disponibilidad.</p>
+    </div>
+    <div class="catalogo-grid" id="catalogoGrid"></div>
+  </section>
+ 
+  <section class="paletas" id="paletas">
+    <div class="titulo">
+      <h2>Paletas de color</h2>
+      <p>Elige el estilo de color para personalizar tu arreglo.</p>
+    </div>
+    <div class="paleta-grid" id="paletaGrid"></div>
+  </section>
+
+  <section id="contacto">
+    <div class="titulo">
+      <h2>Realiza tu pedido</h2>
+      <p>Completa tus datos y describe el arreglo que necesitas.</p>
+    </div>
+    <div class="info">
+      <div class="info-card">
+        <h3>Formulario de pedido</h3>
+        <form id="pedidoForm">
+          <input type="text" id="fNombre"   placeholder="Nombre completo"     required />
+          <input type="tel"  id="fTelefono" placeholder="Teléfono o WhatsApp" required />
+
+          <select id="fProducto" required onchange="togglePersonalizado(); actualizarPrecio();">
+            <option value="">Selecciona un producto</option>
+            <option value="Personalizado"> </option> Personalizado</option>
+          </select>
+          <div class="campo-personalizado" id="campoPersonalizado">
+            <input type="text" id="fPersonalizado"
+                   placeholder="Describe tu arreglo personalizado (flores, colores, tamaño…)" />
+          </div>
+ 
+          <select id="fPaleta" required>
+            <option value="">Selecciona una paleta</option>
+            <option value="Sin paleta">Sin paleta / A elegir</option>
+          </select>
+ 
+          <textarea id="fMensaje" placeholder="Fecha de entrega, dedicatoria u observaciones"></textarea>
+ 
+          <div id="resumenPrecio" style="display:none;
+               background: linear-gradient(135deg, #f0e6d8, #e8dfd4);
+               border: 1.5px solid var(--rosa);
+               border-radius: 14px; padding: 14px 18px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <p style="font-size:12px; color:#9a8a7a; text-transform:uppercase; letter-spacing:1px; margin-bottom:2px;">Total estimado</p>
+                <p id="resumenNombre" style="font-size:13px; color:var(--cafe); margin-bottom:0;"></p>
+              </div>
+              <p id="resumenMonto" style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:600; color:var(--verde-oscuro); margin:0;"></p>
+            </div>
+          </div>
+ 
+          <button class="btn-enviar" type="submit">Enviar pedido</button>
+        </form>
+      </div>
+ 
+      <div class="info-card">
+        <h3>Horario de tienda</h3>
+        <ul class="horario">
+          <li><span>Lunes</span>    <strong>11am – 5pm</strong></li>
+          <li><span>Martes</span>   <strong>11am – 5pm</strong></li>
+          <li><span>Miércoles</span><strong>11am – 5pm</strong></li>
+          <li><span>Jueves</span>   <strong>11am – 5pm</strong></li>
+          <li><span>Viernes</span>  <strong>11am – 5pm</strong></li>
+          <li><span>Sábado</span>   <strong>11am – 3pm</strong></li>
+          <li><span>Domingo</span>  <strong>Cerrado</strong></li>
+        </ul>
+        <br>
+        <p><strong>Instagram:</strong> @vitafloramx</p>
+        <p style="margin-top:8px;"><strong>Servicio:</strong> Bouquets listos para llevar y personalizados.</p>
+        <br>
+        <a id="btnWhatsapp"
+           href="https://api.whatsapp.com/send?phone=521234567890&text=Hola%20Vita%20Flora%2C%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
+           target="_blank"
+           style="display:flex; align-items:center; justify-content:center; gap:10px;
+                  background:#25d366; color:white; text-decoration:none;
+                  padding:13px 20px; border-radius:30px; font-family:'Jost',sans-serif;
+                  font-size:15px; font-weight:500; transition:all 0.25s; margin-top:4px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+               fill="white" style="flex-shrink:0;">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p><strong>Vita Flora</strong> © 2026 · Estudio floral sustentable · Guadalupe, N.L.</p>
+  </footer>
+</div>
+
+<button class="faq-boton" id="faqBoton" onclick="toggleFaq()" title="Preguntas frecuentes">
+  
+</button>
+
+<div class="faq-popup" id="faqPopup">
+  <div class="faq-popup-header">
+    <span>Preguntas frecuentes</span>
+    <button class="faq-popup-cerrar" onclick="toggleFaq()">✕</button>
+  </div>
+  <div class="faq-popup-body">
+    <div class="faq-popup-item">
+      <h4>¿Cómo hago mi pedido?</h4>
+      <p>Llena el formulario en la sección Contacto con tu nombre, teléfono, producto y paleta. Nos comunicaremos contigo para confirmar.</p>
+    </div>
+    <div class="faq-popup-item">
+      <h4>¿Cuáles son los métodos de pago?</h4>
+      <p>Aceptamos efectivo y transferencia bancaria al confirmar el pedido o en la entrega.</p>
+    </div>
+    <div class="faq-popup-item">
+      <h4>¿Hacen entregas a domicilio?</h4>
+      <p>Sí, en zonas seleccionadas. Consulta disponibilidad de tu zona al hacer tu pedido.</p>
+    </div>
+    <div class="faq-popup-item">
+      <h4>¿Puedo personalizar mi arreglo?</h4>
+      <p>¡Claro! Elige "Personalizado" en el formulario y describe tu arreglo ideal.</p>
+    </div>
+    <div class="faq-popup-item">
+      <h4>¿Con cuánto tiempo debo pedir?</h4>
+      <p>Al menos 24 horas de anticipación. Para eventos especiales, 3 a 5 días es ideal.</p>
+    </div>
+    <div class="faq-popup-item">
+      <h4>¿Las flores están sujetas a disponibilidad?</h4>
+      <p>Sí, trabajamos con flores de temporada. Si no hay disponibilidad te sugerimos una alternativa similar.</p>
+    </div>
+  </div>
+</div>
+ 
+<script>
+ 
+  const USUARIO_ADMIN = "admin";
+  const PASS_ADMIN    = "1234";
+  const WHATSAPP_NUM  = "521234567890"; 
+ 
+  const productos = [
+    { nombre:"Caja Floral",             precio:2500, desc:"A elegir cualquiera de las paletas de color. Entre 30–35 Ø.",        img:"Caja_Floral.png" },
+    { nombre:"Arreglo premium mediano", precio:1800, desc:"Arreglo mediano. Flores sujetas a disponibilidad.",                  img:"Arreglo_Mediano.png" },
+    { nombre:"Arreglo orquídeas",       precio:3500, desc:"Arreglo mediano con orquídeas. Flores sujetas a disponibilidad.",    img:"Arreglo_orquideas.png" },
+    { nombre:"Tulipán y gerberas",      precio:1900, desc:"Bouquet de 10 tulipanes y 10 gerberas.",                             img:"Tulipan y gerberas.png" },
+    { nombre:"Bouquet hortensias",      precio:5000, desc:"Bouquet XL de hortensias, rosas, mini rosa, lisianthus y matiola.", img:"Bouquet_hortensias.png" },
+    { nombre:"Bouquet lila XL",         precio:3500, desc:"Bouquet XL con flores estándar en tonos lila.",                     img:"Bouquet_lila.png" }
+  ];
+ 
+  
+  const paletas = [
+    { nombre:"Lilas",        colores:["#ffffff","#d8bfd0","#b985d5","#5d763d","#06230d"], img:"Arreglo_lilas.png" },
+    { nombre:"Durazno",      colores:["#ffffff","#caa0a0","#c46a00","#60763d","#173514"], img:"Arreglo_durazno.png" },
+    { nombre:"Rosa",         colores:["#ffffff","#caa0b6","#d36eac","#60763d","#173514"], img:"Arreglo_rosa.png" },
+    { nombre:"Strawberries", colores:["#ffffff","#ffb4c4","#a70000","#60763d","#173514"], img:"arreglo_strawerries.png" },
+    { nombre:"Pasteles",     colores:["#ffe4a8","#b9a5ef","#ca8c9a","#60763d","#173514"], img:"Arreglo_pasteles.png" },
+    { nombre:"Neutros",      colores:["#ffffff","#f5f0d7","#a7b88c","#60763d","#173514"], img:"Arreglo_neutros.png" },
+    { nombre:"Amarillo",     colores:["#ffffff","#ffd400","#fff000","#60763d","#173514"], img:"Arreglo_amarillos.png" }
+  ];
+ 
+  let sesion = { nombre:"", esAdmin:false };
+ 
+  function cambiarAuth(reg) {
+    document.getElementById("bloque-login").style.display    = reg ? "none"  : "block";
+    document.getElementById("bloque-registro").style.display = reg ? "block" : "none";
+    document.getElementById("errorLogin").style.display = "none";
+  }
+ 
+  function ejecutarLogin() {
+    const u = document.getElementById("loginUser").value.trim();
+    const p = document.getElementById("loginPass").value;
+    if (u === USUARIO_ADMIN && p === PASS_ADMIN) {
+      sesion = { nombre:"Administrador", esAdmin:true };
+      document.getElementById("errorLogin").style.display = "none";
+      entrarApp();
+    } else if (u !== "" && p !== "") {
+      sesion = { nombre:u, esAdmin:false };
+      document.getElementById("errorLogin").style.display = "none";
+      entrarApp();
+    } else {
+      document.getElementById("errorLogin").style.display = "block";
+    }
+  }
+ 
+  function ejecutarRegistro() {
+    const nombre    = document.getElementById("regNombre").value.trim();
+    const apellido  = document.getElementById("regApellido").value.trim();
+    const tel       = document.getElementById("regTel").value.trim();
+    const ubicacion = document.getElementById("regUbicacion").value.trim();
+    const pass      = document.getElementById("regPass").value;
+    if (!nombre || !apellido || !tel || !ubicacion || !pass) { alert("Completa todos los campos, incluyendo tu ubicación."); return; }
+    sesion = { nombre: nombre + " " + apellido, ubicacion, esAdmin:false };
+    entrarApp();
+  }
+ 
+  ["loginUser","loginPass"].forEach(id =>
+    document.getElementById(id).addEventListener("keydown", e => { if (e.key==="Enter") ejecutarLogin(); })
+  );
+ 
+  function entrarApp() {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("appPrincipal").classList.remove("app-oculta");
+    document.getElementById("navNombre").textContent = "Hola, " + sesion.nombre.split(" ")[0];
+    const msgWA = encodeURIComponent("Hola Vita Flora, me gustaría más información sobre sus arreglos.");
+    document.getElementById("btnWhatsapp").href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUM}&text=${msgWA}`;
+    /* Mostrar botón FAQ flotante */
+    document.getElementById("faqBoton").style.display = "flex";
+    cargarCatalogo();
+    cargarPaletas();
+    if (sesion.esAdmin) {
+      document.getElementById("panelAdmin").style.display = "block";
+      mostrarPedidos();
+    }
+  }
+ 
+  function cerrarSesion() {
+    if (!confirm("¿Deseas cerrar sesión?")) return;
+    document.getElementById("appPrincipal").classList.add("app-oculta");
+    document.getElementById("loginScreen").style.display = "flex";
+    document.getElementById("panelAdmin").style.display = "none";
+    document.getElementById("faqBoton").style.display = "none";
+    document.getElementById("faqPopup").style.display = "none";
+    document.getElementById("loginUser").value = "";
+    document.getElementById("loginPass").value = "";
+    cambiarAuth(false);
+  }
+ 
+  const gradientesProducto = [
+    "linear-gradient(135deg, #c8973e 0%, #b97994 60%, #526b36 100%)",
+    "linear-gradient(135deg, #d7b3c5 0%, #e8dfd4 50%, #8da86e 100%)",
+    "linear-gradient(135deg, #526b36 0%, #3b5226 50%, #c8973e 100%)",
+    "linear-gradient(135deg, #b97994 0%, #d7b3c5 50%, #e8dfd4 100%)",
+    "linear-gradient(135deg, #3b2a14 0%, #526b36 50%, #d7b3c5 100%)",
+    "linear-gradient(135deg, #8da86e 0%, #526b36 40%, #b97994 100%)"
+  ];
+ 
+  function cargarCatalogo() {
+    const grid = document.getElementById("catalogoGrid");
+    const sel  = document.getElementById("fProducto");
+    grid.innerHTML = "";
+ 
+    while (sel.options.length > 1) sel.remove(1);
+    const optP = document.createElement("option");
+    optP.value = optP.textContent = "✨ Personalizado";
+ 
+    productos.forEach((p, i) => {
+      const art = document.createElement("article");
+      art.className = "producto";
+      art.innerHTML = `
+        <div class="producto-img" >
+          <img src="${p.img}" alt="${p.nombre}"
+               onerror="this.style.display='none';">
+          <div class="producto-img-deco">
+            <div class="deco-linea"></div>
+            <span>${p.nombre}</span>
+            <div class="deco-linea"></div>
+          </div>
+        </div>
+        <div class="producto-info">
+          <h3>${p.nombre}</h3>
+          <div class="precio">$${p.precio.toLocaleString("es-MX")} MXN</div>
+          <p>${p.desc}</p>
+          <a class="btn-pedir" href="#contacto" onclick="selProd('${p.nombre}')">Pedir este arreglo</a>
+        </div>`;
+      grid.appendChild(art);
+ 
+      const opt = document.createElement("option");
+      opt.value = opt.textContent = p.nombre;
+      sel.insertBefore(opt, sel.options[sel.options.length]);
+    });
+ 
+    sel.appendChild(optP);
+  }
+ 
+  function cargarPaletas() {
+    const grid = document.getElementById("paletaGrid");
+    const sel  = document.getElementById("fPaleta");
+    grid.innerHTML = "";
+ 
+    while (sel.options.length > 1) sel.remove(1);
+    const optSin = document.createElement("option");
+    optSin.value = optSin.textContent = "Sin paleta / A elegir";
+ 
+    paletas.forEach(pal => {
+      const divColores = pal.colores.map(c => `<span style="background:${c}"></span>`).join("");
+
+      const c = pal.colores;
+      const card = document.createElement("div");
+      card.className = "paleta-card";
+      card.onclick = () => selPal(pal.nombre);
+      card.innerHTML = `
+        <div class="colores">${divColores}</div>
+        <h3>${pal.nombre}</h3>
+        <div class="paleta-img";">
+          <img src="${pal.img}" alt="Paleta ${pal.nombre}"
+               onerror="this.style.display='none';">
+          <div class="paleta-img-deco">
+            <span>${pal.nombre}</span>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+ 
+      const opt = document.createElement("option");
+      opt.value = opt.textContent = pal.nombre;
+      sel.insertBefore(opt, sel.options[sel.options.length]);
+    });
+ 
+    sel.appendChild(optSin);
+  }
+ 
+  function selProd(n) { document.getElementById("fProducto").value = n; togglePersonalizado(); }
+  function selPal(n)  { document.getElementById("fPaleta").value   = n; }
+ 
+  function togglePersonalizado() {
+    const sel   = document.getElementById("fProducto");
+    const campo = document.getElementById("campoPersonalizado");
+    const input = document.getElementById("fPersonalizado");
+    const esPersonalizado = sel.value === "✨ Personalizado";
+    campo.classList.toggle("visible", esPersonalizado);
+    input.required = esPersonalizado;
+    actualizarPrecio();
+  }
+ 
+  function actualizarPrecio() {
+    const sel       = document.getElementById("fProducto");
+    const resumen   = document.getElementById("resumenPrecio");
+    const monto     = document.getElementById("resumenMonto");
+    const nombreEl  = document.getElementById("resumenNombre");
+    const valor     = sel.value;
+ 
+    if (!valor || valor === "✨ Personalizado" || valor === "") {
+      resumen.style.display = "none";
+      return;
+    }
+ 
+    const prod = productos.find(p => p.nombre === valor);
+    if (prod) {
+      nombreEl.textContent = prod.nombre;
+      monto.textContent    = "$" + prod.precio.toLocaleString("es-MX") + " MXN";
+      resumen.style.display = "block";
+    } else {
+      resumen.style.display = "none";
+    }
+  }
+ 
+  document.getElementById("pedidoForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const producto = document.getElementById("fProducto").value;
+    const esPersonalizado = producto === "✨ Personalizado";
+    const pedido = {
+      fecha:         new Date().toLocaleString("es-MX"),
+      nombre:        document.getElementById("fNombre").value,
+      telefono:      document.getElementById("fTelefono").value,
+      producto:      esPersonalizado
+                       ? "Personalizado: " + document.getElementById("fPersonalizado").value
+                       : producto,
+      paleta:        document.getElementById("fPaleta").value,
+      mensaje:       document.getElementById("fMensaje").value
+    };
+    const lista = JSON.parse(localStorage.getItem("pedidosVitaFlora") || "[]");
+    lista.push(pedido);
+    localStorage.setItem("pedidosVitaFlora", JSON.stringify(lista));
+    alert("¡Pedido enviado correctamente! Vita Flora se comunicará contigo pronto.");
+    this.reset();
+    document.getElementById("campoPersonalizado").classList.remove("visible");
+    if (sesion.esAdmin) mostrarPedidos();
+  });
+ 
+  function mostrarPedidos() {
+    const contenedor = document.getElementById("listaPedidos");
+    const pedidos = JSON.parse(localStorage.getItem("pedidosVitaFlora") || "[]");
+ 
+    if (pedidos.length === 0) {
+      contenedor.innerHTML = '<p class="admin-vacio">No hay pedidos registrados aún.</p>';
+      return;
+    }
+ 
+    contenedor.innerHTML = pedidos.map((p, i) => `
+      <div class="pedido-card">
+        <div class="pedido-info">
+          <strong>${p.nombre}</strong> · ${p.fecha}<br>
+           ${p.producto} ·  Paleta: ${p.paleta}<br>
+           ${p.telefono}
+          ${p.mensaje ? `<br> ${p.mensaje}` : ""}
+        </div>
+        <button class="btn-eliminar" onclick="eliminarPedido(${i})">🗑 Eliminar</button>
+      </div>`
+    ).join("");
+  }
+ 
+  function eliminarPedido(i) {
+    if (!confirm("¿Eliminar este pedido?")) return;
+    const pedidos = JSON.parse(localStorage.getItem("pedidosVitaFlora") || "[]");
+    pedidos.splice(i, 1);
+    localStorage.setItem("pedidosVitaFlora", JSON.stringify(pedidos));
+    mostrarPedidos();
+  }
+ 
+  function toggleFaq() {
+    const popup = document.getElementById("faqPopup");
+    popup.style.display = popup.style.display === "block" ? "none" : "block";
+  }
+ 
+</script>
+</body>
+</html>
